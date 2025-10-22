@@ -1,10 +1,6 @@
-// Menunggu sampai semua konten HTML selesai dimuat
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* =========================================== */
-    /* ===== (KODE KUIS & GAME MEMORY KAMU) ====== */
-    /* =========================================== */
-    // Kode game-game kamu yang lain ada di bawah sini...
+    /* ===== (KODE KUIS & GAME MEMORY) ====== */
 
     // Ambil form dan tombol submit-nya
     const quizForm = document.getElementById('quiz-form');
@@ -15,11 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Mencegah halaman refresh saat tombol submit diklik
         event.preventDefault();
 
-        // --- GANTI JAWABAN YANG BENAR DI SINI ---
+        // --- GANTI JAWABAN YANG BENAR ---
         const correctAnswers = {
-            q1: 'b', // Jawaban benar untuk pertanyaan 1 adalah 'b'
-            q2: 'c', // Jawaban benar untuk pertanyaan 2 adalah 'c'
-            q3: 'a',  // Jawaban benar untuk pertanyaan 3 adalah 'a'
+            q1: 'b',
+            q2: 'c',
+            q3: 'a',
             q4: 'a'
         };
 
@@ -53,15 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
         resultDiv.textContent = resultMessage;
     });
 
-    /* =========================================== */
     /* =========== LOGIKA GAME MEMORY ============ */
-    /* =========================================== */
 
-    // --- GANTI IKON-IKON INI SESUKAMU (HARUS BERPASANGAN) ---
-    // Pastikan jumlahnya genap (total 8 kartu, 12 kartu, 16 kartu, dll)
     const cardIcons = [
         '❤️', '❤️', '🐼', '🐼', '🐻', '🐻', '💐', '💐'
-    ]; // Total 8 kartu (4 pasang)
+    ]; // total 4 pasang kartu, kalau mau ubah pastikan jumlahnya genap dan berpasangan
 
     const gameBoard = document.querySelector('.memory-game');
     const restartButton = document.getElementById('restart-memory');
@@ -88,12 +80,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Fungsi untuk membuat papan permainan
     function createBoard() {
-        // Kosongkan papan dulu
+        // Kosongkan papan
         gameBoard.innerHTML = '';
         matchesFound = 0;
         memoryStatus.textContent = "Selamat bermain!";
 
-        // Acak ikon-ikonnya
+        // Acak ikon
         const shuffledIcons = shuffle(cardIcons);
 
         shuffledIcons.forEach(icon => {
